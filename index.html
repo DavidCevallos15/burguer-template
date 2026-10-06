@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio — Burger template</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Template de landing animada para hamburguesería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Titan+One&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/burger.css">
+<noscript><style>[data-reveal],[data-reveal] .wd{opacity:1!important;transform:none!important}</style></noscript>
+<script src="assets/burger-fx.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body style="margin:0;background:#F6E7D3">
+<div class="tpl" data-open="false">
+    <div class="loader" aria-hidden="true">
+      <div class="ld ld1">
+        <div class="ld-hop">
+          <div class="cb cb--sm"><i class="bt"></i><i class="lt"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i></div>
+        </div>
+        <span class="ld-text">¿Listo para el antojo?</span>
+        <span class="ld-bar"></span>
+      </div>
+      <div class="ld ld2"></div>
+      <div class="ld ld3"></div>
+    </div>
+    <div class="trail" aria-hidden="true">
+      <svg><polyline data-trail-line="1" points=""></polyline></svg>
+      <i class="tdot c1" data-trail-dot="1"></i><i class="tdot c2" data-trail-dot="1"></i><i class="tdot c3" data-trail-dot="1"></i><i class="tdot c4" data-trail-dot="1"></i><i class="tdot c5" data-trail-dot="1"></i><i class="tdot c6" data-trail-dot="1"></i>
+    </div>
+
+  <header class="hdr" data-header="1">
+    <a class="logo bub" href="index.html" aria-label="Inicio">Marca</a>
+    <nav class="hdr-r" aria-label="Principal">
+      <a class="pill pill--red" href="menu.html">Hamburguesas</a>
+      <button class="pill pill--ghost" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-panel"><span data-menu-label>Menú</span> <span class="burger-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    </nav>
+  </header>
+
+  <div class="menu-panel" id="menu-panel" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menú">
+      <a href="#inicio" data-menu-close>Inicio</a>
+      <a href="menu.html">Hamburguesas</a>
+      <a href="ingredientes.html">Ingredientes</a>
+      <a href="#contacto" data-menu-close>Contacto</a>
+    </nav>
+    <div class="menu-foot"><span>[Dirección del local]</span><span>[Horario de atención]</span><span>[@tu_cuenta]</span></div>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" data-scene="1">
+      <h1 class="disp out hero-title h-hero" aria-label="La Burger"><span class="ltr">L</span><span class="ltr">A</span><span class="ltr sp"></span><span class="ltr">B</span><span class="ltr">U</span><span class="ltr">R</span><span class="ltr">G</span><span class="ltr">E</span><span class="ltr">R</span></h1>
+      <span class="stk hero-s1"><span class="stk-in">Recién<br>smash</span></span>
+      <span class="stk hero-s2"><span class="stk-in d2">Sabor<br>intenso</span></span>
+      <div class="hero-burger" data-py="-160">
+        <div class="drop">
+          <div class="float f2">
+            <div class="cb cb--xl">
+              <i class="bt"><span class="face"><span class="eye"><i class="pupil" data-pupil="9"></i></span><span class="eye"><i class="pupil" data-pupil="9"></i></span></span></i>
+              <i class="lt"></i><i class="tm"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-mark bub" data-py="-70"><span class="rise">Marca</span></div>
+      <div class="hero-copy">
+        <p>Carne aplastada en la plancha caliente para sellar todo su jugo bajo una costra dorada.</p>
+        <p>Queso fundido, salsa de la casa y pan tostado. Tu propuesta de valor en dos líneas.</p>
+      </div>
+    </section>
+
+    <!-- ============ TOP CLÁSICO ============ -->
+    <section class="sec intro" data-scene="1">
+      <div class="wrap center">
+        <div data-reveal="pop"><span class="stk stk--red" style="rotate: -5deg">Top clásico</span></div>
+        <h2 class="disp out red h-xl" data-reveal="words"><span class="wd">Jugosa,</span> <span class="wd">quesuda</span><br><span class="wd">y</span> <span class="wd">bien</span> <span class="wd">cargada</span></h2>
+        <p class="body dl2" data-reveal="up">Cuenta aquí la historia de tu hamburguesa insignia: cómo la preparas, qué la hace distinta y por qué la gente vuelve por otra.</p>
+        <a class="btn btn--red dl3" href="menu.html" data-reveal="pop">Ordenar ahora</a>
+        <div class="gallery">
+          <div class="g-badge" data-py="-60">
+            <div class="badge bob"><div class="cb cb--xs"><i class="bt"></i><i class="lt"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i></div></div>
+          </div>
+          <div class="ph g1 dl1" data-reveal="tilt" data-py="50" style="rotate: -7deg"><span class="ph-l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Foto · cliente disfrutando</span></div>
+          <div class="ph g2 dl2" data-reveal="tilt" data-py="-30" style="rotate: 2deg"><span class="ph-l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Foto · combo en la mesa</span></div>
+          <div class="ph g3 dl3" data-reveal="tilt" data-py="70" style="rotate: 8deg; background: linear-gradient(140deg, #E3001B, #B30016); color: #FFF6EA"><span class="ph-l" style="background: rgba(0,0,0,.25)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Foto · burger en mano</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section class="sec exp" data-scene="1" data-progress="1">
+      <div class="wave wave--top" style="color: #F6E7D3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+      <div class="exp-b1" data-py="90" data-pr="-20"><div class="badge float"><i class="ing ing--tomato z-s"></i></div></div>
+      <div class="exp-b2" data-py="-80" data-pr="18"><div class="badge float f3"><div class="cb cb--xs"><i class="bt"></i><i class="lt"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i></div></div></div>
+      <div class="wrap center">
+        <div data-reveal="pop"><span class="stk" style="rotate: -4deg">Experiencia</span></div>
+        <h2 class="disp h-xl" data-reveal="words"><span class="wd">Comida</span> <span class="wd">que</span> <span class="wd">se</span><br><span class="wd">siente</span> <span class="wd">bien</span></h2>
+      </div>
+      <div class="exp-stage">
+        <div class="chr">
+          <div class="cb cb--xl">
+            <i class="bt"><span class="hand hand--l"></span><span class="hand hand--r"></span><span class="face"><span class="eye"><i class="pupil" data-pupil="10"></i></span><span class="eye"><i class="pupil" data-pupil="10"></i></span></span></i>
+            <i class="lt"></i><i class="tm"></i><i class="ch"></i><i class="pt"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i>
+          </div>
+          <span class="stk chr-stk">Sabor<br>intenso</span>
+        </div>
+      </div>
+      <div class="exp-stats">
+        <div>[000] kcal<br>Ingredientes frescos<br>Hecha al momento</div>
+        <div>Carne 100% [tipo]<br>Pan artesanal<br>Salsa de la casa</div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO / FOTO MORDIDA ============ -->
+    <section class="bite" data-scene="1">
+      <div class="bite-media" data-ps="0.2">
+        <div class="ph ph--dark ph--bleed"><span class="ph-l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3z"></path></svg>Video loop 6–10 s · persona mordiendo la hamburguesa</span></div>
+      </div>
+      <div class="wave wave--top" style="color: #D4001A"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+      <div class="bite-stk" data-reveal="pop"><span class="stk stk--lg">¡Ñam!</span></div>
+      <div class="wave wave--bot wave--rev" style="color: #F6E7D3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+    </section>
+
+    <!-- ============ CADA CAPA ============ -->
+    <section class="sec layers" data-scene="1">
+      <div class="flt fl1" data-py="260" data-px="-80" data-pr="50"><i class="ing ing--lettuce z-l float"></i></div>
+      <div class="flt fl2" data-py="-220" data-px="60" data-pr="-60"><i class="ing ing--tomato z-l float f2"></i></div>
+      <div class="flt fl3" data-py="-180" data-px="90" data-pr="40"><i class="ing ing--cheese z-l float f3"></i></div>
+      <div class="flt fl4" data-py="240" data-px="-50" data-pr="-30"><i class="ing ing--patty z-l float"></i></div>
+      <div class="flt fl5" data-py="320" data-pr="90"><i class="ing ing--onion z-m float f2"></i></div>
+      <div class="flt fl6" data-py="-300" data-pr="-70"><i class="ing ing--tomato z-m float f3"></i></div>
+      <div class="wrap center">
+        <div data-reveal="pop"><span class="stk stk--red" style="rotate: 4deg">Calidad pura</span></div>
+        <h2 class="disp out red h-xxl" data-reveal="words"><span class="wd">Cada</span> <span class="wd">capa</span><br><span class="wd">llena</span> <span class="wd">de</span><br><span class="wd">sabor</span> <span class="wd">propio</span></h2>
+      </div>
+    </section>
+
+    <!-- ============ PARA LLEVAR ============ -->
+    <section class="sec travel" data-scene="1" data-progress="1">
+      <div class="wave wave--top" style="color: #F6E7D3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+      <svg class="route" viewBox="0 0 1440 1100" preserveAspectRatio="none" aria-hidden="true"><path id="route-main" class="route-path" d="M-60,220 C260,80 420,330 640,300 S980,90 1180,190 S1420,520 1120,600 S520,560 420,760 S780,1080 1500,980"></path></svg>
+      <div class="plane" data-follow="route-main"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="pl-body" d="M4 30 L60 8 L46 56 L31 39 Z"></path><path class="pl-fold" d="M31 39 L60 8 M31 39 L28 52 L38 45"></path></svg></div>
+      <div class="wrap">
+        <div class="travel-head">
+          <div data-reveal="pop"><span class="stk stk--red" style="rotate: -6deg">Para llevar</span></div>
+          <h2 class="disp out red h-l" data-reveal="words"><span class="wd">Calidad</span> <span class="wd">que</span><br><span class="wd">viaja</span> <span class="wd">contigo</span></h2>
+          <p class="body dl2" data-reveal="up">Pedidos para llevar o a domicilio, empacados para que cada capa llegue caliente y jugosa a donde estés.</p>
+        </div>
+      </div>
+      <div class="travel-cards">
+        <div class="tc tc1" data-reveal="tilt" data-py="60"><span class="stk">Delivery</span><div class="ph" style="rotate: -4deg"><span class="ph-l">Foto · pedido a domicilio</span></div></div>
+        <div class="tc tc2 dl1" data-reveal="tilt" data-py="-50"><span class="stk">Para llevar</span><div class="ph" style="rotate: 5deg"><span class="ph-l">Foto · cliente 1</span></div></div>
+        <div class="tc tc3 dl2" data-reveal="tilt" data-py="80"><span class="stk">En el local</span><div class="ph" style="rotate: -3deg"><span class="ph-l">Foto · cliente 2</span></div></div>
+        <div class="tc tc4 dl3" data-reveal="tilt" data-py="-40"><span class="stk">Eventos</span><div class="ph" style="rotate: 6deg"><span class="ph-l">Foto · cliente 3</span></div></div>
+      </div>
+    </section>
+
+    <!-- ============ SIENTE EL CAMBIO ============ -->
+    <section class="sec feel" data-scene="1">
+      <div class="wave wave--top wave--rev" style="color: #FFD447"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+      <div class="wrap feel-grid">
+        <div>
+          <div data-reveal="pop"><span class="stk stk--red" style="rotate: -6deg">Siéntelo</span></div>
+          <h2 class="disp out red h-l" data-reveal="words"><span class="wd">Siente</span><br><span class="wd">el</span> <span class="wd">cambio</span></h2>
+          <p class="body dl2" data-reveal="up">Hecha para los que tienen hambre de verdad. Bordes crujientes, centro jugoso y una receta que es solo tuya.</p>
+          <a class="btn btn--red dl3" href="menu.html" data-reveal="pop">Ver el menú</a>
+        </div>
+        <div class="feel-media">
+          <div class="ph dl1" data-reveal="tilt" style="rotate: 2deg"><span class="ph-l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Foto · cliente comiendo</span></div>
+          <div class="feel-chr" data-py="-70">
+            <div class="badge bob" style="width: clamp(170px, 17vw, 240px)">
+              <div class="cb cb--sm"><i class="bt"><span class="face"><span class="eye"><i class="pupil" data-pupil="4"></i></span><span class="eye"><i class="pupil" data-pupil="4"></i></span></span></i><i class="lt"></i><i class="tm"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="sec contact" id="contacto" data-scene="1">
+      <div class="wave wave--top" style="color: #F6E7D3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+      <div class="ct-b1" data-py="70"><div class="badge float"><i class="ing ing--bun z-s"></i></div></div>
+      <div class="ct-b2" data-py="-70"><div class="badge float f2"><div class="cb cb--xs"><i class="bt"></i><i class="lt"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i></div></div></div>
+      <div class="wrap center">
+        <div data-reveal="pop"><span class="stk" style="rotate: -6deg">Di hola</span></div>
+        <h2 class="disp h-xl" data-reveal="words"><span class="wd">¿Se</span> <span class="wd">te</span> <span class="wd">antojó?</span><br><span class="wd">Hablemos</span></h2>
+          <form class="form dl2" data-reveal="up" data-form>
+            <div class="field"><label for="c-mail">Tu mejor correo</label><input id="c-mail" type="email" placeholder="nombre@correo.com"></div>
+            <div class="field"><label for="c-msg">Cuéntanos tu antojo</label><textarea id="c-msg" rows="2" placeholder="Pedido grande, evento, sugerencia…"></textarea></div>
+            <button class="btn btn--yellow" type="submit">Enviar antojo</button>
+          </form>
+          <p class="sent" data-sent hidden>¡Recibido! Te escribimos pronto.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot" data-scene="1">
+    <div class="wave wave--top wave--rev" style="color: #D4001A"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+    <div class="foot-row">
+      <nav class="foot-nav" aria-label="Pie de página">
+        <a href="#inicio">Inicio</a><a href="menu.html">Hamburguesas</a><a href="ingredientes.html">Ingredientes</a><a href="#contacto">Contacto</a>
+      </nav>
+      <span class="foot-copy">© 2026 [Marca] — Todos los derechos reservados</span>
+    </div>
+    <p class="foot-tag">Carne smash · Pan tostado · Desde [año]</p>
+    <div class="mark-wrap">
+      <i class="fall fa1 ing ing--lettuce z-s"></i>
+      <i class="fall fa2 ing ing--tomato z-s"></i>
+      <i class="fall fa3 ing ing--cheese z-s"></i>
+      <i class="fall fa4 ing ing--patty z-s"></i>
+      <div class="foot-mark bub" data-reveal="up">Marca</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

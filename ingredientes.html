@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ingredientes — Burger template</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Template de landing animada para hamburguesería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Titan+One&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/burger.css">
+<noscript><style>[data-reveal],[data-reveal] .wd{opacity:1!important;transform:none!important}</style></noscript>
+<script src="assets/burger-fx.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body style="margin:0;background:#F6E7D3">
+<div class="tpl sub" data-open="false">
+    <div class="loader wipe" aria-hidden="true">
+      <div class="ld ld1"><span class="wipe-text">Antojo…</span></div>
+      <div class="ld ld2"></div>
+      <div class="ld ld3"></div>
+    </div>
+    <div class="trail" aria-hidden="true">
+      <svg><polyline data-trail-line="1" points=""></polyline></svg>
+      <i class="tdot c1" data-trail-dot="1"></i><i class="tdot c2" data-trail-dot="1"></i><i class="tdot c3" data-trail-dot="1"></i><i class="tdot c4" data-trail-dot="1"></i><i class="tdot c5" data-trail-dot="1"></i><i class="tdot c6" data-trail-dot="1"></i>
+    </div>
+
+  <header class="hdr" data-header="1">
+    <a class="logo bub" href="index.html" aria-label="Inicio">Marca</a>
+    <nav class="hdr-r" aria-label="Principal">
+      <a class="pill pill--red" href="menu.html">Hamburguesas</a>
+      <button class="pill pill--ghost" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-panel"><span data-menu-label>Menú</span> <span class="burger-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    </nav>
+  </header>
+
+  <div class="menu-panel" id="menu-panel" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menú">
+      <a href="index.html">Inicio</a>
+      <a href="menu.html">Hamburguesas</a>
+      <a href="#ingredientes" data-menu-close>Ingredientes</a>
+      <a href="index.html">Contacto</a>
+    </nav>
+    <div class="menu-foot"><span>[Dirección del local]</span><span>[Horario de atención]</span><span>[@tu_cuenta]</span></div>
+  </div>
+
+  <main>
+    <!-- ============ HERO FOTO ============ -->
+    <section class="mhero ihero" id="ingredientes" data-scene="1">
+      <div class="ph ph--bleed" data-ps="0.15" style="background: linear-gradient(160deg, #7A5A3A, #3A2414)"></div>
+      <span class="ph-l" style="color: #FFF6EA; background: rgba(0,0,0,.35)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Foto · mesa con ingredientes frescos</span>
+      <div class="mhero-in">
+        <span class="stk stk-in" style="margin-bottom: 14px">Qué lleva adentro</span>
+        <h1 class="disp out red h-xxl" aria-label="Cosas simples, bien hechas"><span class="ltr">Cosas</span> <span class="ltr">simples,</span><br><span class="ltr">bien</span> <span class="ltr">hechas</span></h1>
+        <p class="body ihero-p" style="animation: fadeUp .9s var(--e-out) both; animation-delay: calc(var(--intro) + .6s)">No tenemos una lista larga de ingredientes: tenemos una corta y la cuidamos al detalle.</p>
+      </div>
+      <div class="wave wave--bot" style="color: #D4001A"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+    </section>
+
+    <!-- ============ DE LA GRANJA AL MORDISCO ============ -->
+    <section class="sec farm" data-scene="1" data-progress="1">
+      <div class="wrap farm-grid">
+        <div>
+          <div data-reveal="pop"><span class="stk" style="rotate: -6deg">Origen</span></div>
+          <h2 class="disp h-xl" data-reveal="words"><span class="wd">De</span> <span class="wd">la</span> <span class="wd">granja</span><br><span class="wd">al</span> <span class="wd">mordisco</span></h2>
+          <p class="body dl2" data-reveal="up" style="max-width: 460px">Elegimos cada ingrediente pensando en de dónde viene y qué aporta a la hamburguesa. Cuenta aquí tu proceso y tus proveedores.</p>
+          <a class="btn btn--line dl3" href="menu.html" data-reveal="pop">Ordenar ahora</a>
+        </div>
+        <div style="position: relative">
+          <div class="farm-b" data-py="-60"><div class="badge float"><div class="cb cb--xs"><i class="bt"></i><i class="lt"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i></div></div></div>
+          <div class="farm-card dl1" data-reveal="tilt">
+            <span class="stk stk--red">Se arma así</span>
+            <div class="cb cb--lg cb--assemble"><i class="bt"></i><i class="lt"></i><i class="tm"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CADA INGREDIENTE ============ -->
+    <section class="sec yel" data-scene="1" data-progress="1">
+      <div class="wave wave--top" style="color: #D4001A"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+      <svg class="route" viewBox="0 0 1440 1400" preserveAspectRatio="none" aria-hidden="true"><path id="route-ing" class="route-path" d="M720,-40 C1200,120 1180,360 760,420 S180,600 320,820 S1260,980 1100,1180 S500,1360 720,1460"></path></svg>
+      <div class="follower" data-follow="route-ing" data-spin="1"><i class="ing ing--tomato z-m"></i></div>
+      <div class="wrap">
+        <div class="center">
+          <div data-reveal="pop"><span class="stk stk--red" style="rotate: 4deg">Ingredientes</span></div>
+          <h2 class="disp out red h-l" style="margin-top: 12px" data-reveal="words"><span class="wd">Cada</span> <span class="wd">capa</span> <span class="wd">importa</span></h2>
+        </div>
+        <div class="icards">
+          <div class="icard" data-reveal="tilt">
+            <div class="ph" style="rotate: -3deg"><span class="ph-l">Foto · tomates frescos</span></div>
+            <span class="stk stk--red">Tomates jugosos</span>
+            <p>Madurados al sol: aportan dulzor y frescura a cada mordida.</p>
+          </div>
+          <div class="icard dl1" data-reveal="tilt">
+            <div class="ph" style="rotate: 3deg"><span class="ph-l">Foto · lechuga en canasta</span></div>
+            <span class="stk stk--red">Lechuga fresca</span>
+            <p>Crujiente, lavada y cortada el mismo día.</p>
+          </div>
+          <div class="icard" data-reveal="tilt">
+            <div class="ph ph--dark" style="rotate: 2deg"><span class="ph-l">Foto · carne en la parrilla</span></div>
+            <span class="stk stk--red">A la parrilla</span>
+            <p>Carne sellada a fuego alto: jugosa, ahumada e inolvidable.</p>
+          </div>
+          <div class="icard dl1" data-reveal="tilt">
+            <div class="ph" style="rotate: -4deg"><span class="ph-l">Foto · pan artesanal</span></div>
+            <span class="stk stk--red">Pan artesanal</span>
+            <p>Suave por dentro, tostado por fuera y firme para sostenerlo todo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot" data-scene="1">
+    <div class="wave wave--top wave--rev" style="color: #FFD447"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+    <div class="foot-row">
+      <nav class="foot-nav" aria-label="Pie de página">
+        <a href="index.html">Inicio</a><a href="menu.html">Hamburguesas</a><a href="#ingredientes">Ingredientes</a><a href="index.html">Contacto</a>
+      </nav>
+      <span class="foot-copy">© 2026 [Marca] — Todos los derechos reservados</span>
+    </div>
+    <p class="foot-tag">Carne smash · Pan tostado · Desde [año]</p>
+    <div class="mark-wrap">
+      <i class="fall fa1 ing ing--lettuce z-s"></i>
+      <i class="fall fa2 ing ing--tomato z-s"></i>
+      <i class="fall fa3 ing ing--cheese z-s"></i>
+      <i class="fall fa4 ing ing--patty z-s"></i>
+      <div class="foot-mark bub" data-reveal="up">Marca</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

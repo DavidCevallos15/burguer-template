@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Menú — Burger template</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Template de landing animada para hamburguesería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Titan+One&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/burger.css">
+<noscript><style>[data-reveal],[data-reveal] .wd{opacity:1!important;transform:none!important}</style></noscript>
+<script src="assets/burger-fx.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body style="margin:0;background:#F6E7D3">
+<div class="tpl sub" data-open="false">
+    <div class="loader wipe" aria-hidden="true">
+      <div class="ld ld1"><span class="wipe-text">Antojo…</span></div>
+      <div class="ld ld2"></div>
+      <div class="ld ld3"></div>
+    </div>
+    <div class="trail" aria-hidden="true">
+      <svg><polyline data-trail-line="1" points=""></polyline></svg>
+      <i class="tdot c1" data-trail-dot="1"></i><i class="tdot c2" data-trail-dot="1"></i><i class="tdot c3" data-trail-dot="1"></i><i class="tdot c4" data-trail-dot="1"></i><i class="tdot c5" data-trail-dot="1"></i><i class="tdot c6" data-trail-dot="1"></i>
+    </div>
+
+  <header class="hdr" data-header="1">
+    <a class="logo bub" href="index.html" aria-label="Inicio">Marca</a>
+    <nav class="hdr-r" aria-label="Principal">
+      <a class="pill pill--red" href="menu.html">Hamburguesas</a>
+      <button class="pill pill--ghost" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-panel"><span data-menu-label>Menú</span> <span class="burger-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    </nav>
+  </header>
+
+  <div class="menu-panel" id="menu-panel" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menú">
+      <a href="index.html">Inicio</a>
+      <a href="#hamburguesas" data-menu-close>Hamburguesas</a>
+      <a href="ingredientes.html">Ingredientes</a>
+      <a href="index.html">Contacto</a>
+    </nav>
+    <div class="menu-foot"><span>[Dirección del local]</span><span>[Horario de atención]</span><span>[@tu_cuenta]</span></div>
+  </div>
+
+  <main>
+    <!-- ============ HERO OSCURO ============ -->
+    <section class="mhero" data-scene="1">
+      <div class="ph ph--dark ph--bleed" data-ps="0.15"></div>
+      <span class="ph-l" style="color: #FFF6EA; background: rgba(0,0,0,.35)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Foto · hamburguesa en fondo oscuro</span>
+      <div class="mhero-in">
+        <span class="smiley stk-in" aria-hidden="true"><i></i></span>
+        <h1 class="disp out mst h-xxl" aria-label="Muerde sin miedo"><span class="ltr">Muerde</span> <span class="ltr">sin</span><br><span class="ltr">miedo</span></h1>
+      </div>
+      <div class="flt" style="right: 9%; top: 26%" data-py="-120" data-pr="60"><i class="ing ing--tomato z-m float"></i></div>
+      <div class="flt" style="left: 10%; bottom: 24%" data-py="140" data-pr="-40"><i class="ing ing--lettuce z-m float f2"></i></div>
+      <div class="wave wave--bot" style="color: #F6E7D3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 Q360,0 720,60 T1440,60 T2160,60 T2880,60 V120 H0 Z"></path></svg></div>
+    </section>
+
+    <!-- ============ CARTA ============ -->
+    <section class="sec picks" id="hamburguesas" data-scene="1">
+      <div class="wrap">
+        <div class="picks-head">
+          <div>
+            <div data-reveal="pop"><span class="stk" style="rotate: -6deg">Lo mejor</span></div>
+            <h2 class="disp out red h-l" data-reveal="words"><span class="wd">Nuestras</span> <span class="wd">mejores</span><br><span class="wd">hamburguesas</span></h2>
+          </div>
+          <span class="count" data-reveal="up">6 opciones</span>
+        </div>
+        <div class="cards">
+          <article class="card dl1" data-reveal="up">
+              <button class="card-add" type="button" data-add aria-label="Agregar Clásica al carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <div class="card-art">
+                <span class="checker"></span>
+                <div class="cb cb--md v-classic"><i class="bt"></i><i class="jp"></i><i class="lt"></i><i class="tm"></i><i class="on"></i><i class="bc"></i><i class="ch"></i><i class="pt"></i><i class="ch ch2"></i><i class="pt pt2"></i><i class="bb"></i></div>
+              </div>
+              <div class="card-foot"><h3 class="card-name">Clásica</h3><span class="card-price">[$0.00]</span></div>
+              <div class="qd">
+                <div class="qd-top"><span>Detalles</span><span>[10–12] min</span></div>
+                <div class="qd-grid">
+                  <div><span class="qd-k">Pan</span><span class="qd-v">Brioche</span></div>
+                  <div><span class="qd-k">Carne</span><span class="qd-v">Res</span></div>
+                  <div><span class="qd-k">Picante</span><span class="qd-v">Suave</span></div>
+                </div>
+                <div class="chips"><span class="chip">[000] kcal</span><span class="chip">Proteína [00] g</span></div>
+              </div>
+            </article>
+            <article class="card dl2" data-reveal="up">
+              <button class="card-add" type="button" data-add aria-label="Agregar Doble queso al carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <div class="card-art">
+                <span class="checker"></span>
+                <div class="cb cb--md v-double"><i class="bt"></i><i class="jp"></i><i class="lt"></i><i class="tm"></i><i class="on"></i><i class="bc"></i><i class="ch"></i><i class="pt"></i><i class="ch ch2"></i><i class="pt pt2"></i><i class="bb"></i></div>
+              </div>
+              <div class="card-foot"><h3 class="card-name">Doble queso</h3><span class="card-price">[$0.00]</span></div>
+              <div class="qd">
+                <div class="qd-top"><span>Detalles</span><span>[12–14] min</span></div>
+                <div class="qd-grid">
+                  <div><span class="qd-k">Pan</span><span class="qd-v">Brioche</span></div>
+                  <div><span class="qd-k">Carne</span><span class="qd-v">Res x2</span></div>
+                  <div><span class="qd-k">Picante</span><span class="qd-v">Suave</span></div>
+                </div>
+                <div class="chips"><span class="chip">[000] kcal</span><span class="chip">Proteína [00] g</span></div>
+              </div>
+            </article>
+            <article class="card dl3" data-reveal="up">
+              <button class="card-add" type="button" data-add aria-label="Agregar Jalapeño al carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <div class="card-art">
+                <span class="checker"></span>
+                <div class="cb cb--md v-spicy"><i class="bt"></i><i class="jp"></i><i class="lt"></i><i class="tm"></i><i class="on"></i><i class="bc"></i><i class="ch"></i><i class="pt"></i><i class="ch ch2"></i><i class="pt pt2"></i><i class="bb"></i></div>
+              </div>
+              <div class="card-foot"><h3 class="card-name">Jalapeño</h3><span class="card-price">[$0.00]</span></div>
+              <div class="qd">
+                <div class="qd-top"><span>Detalles</span><span>[10–12] min</span></div>
+                <div class="qd-grid">
+                  <div><span class="qd-k">Pan</span><span class="qd-v">Ajonjolí</span></div>
+                  <div><span class="qd-k">Carne</span><span class="qd-v">Res</span></div>
+                  <div><span class="qd-k">Picante</span><span class="qd-v">Alto</span></div>
+                </div>
+                <div class="chips"><span class="chip">[000] kcal</span><span class="chip">Proteína [00] g</span></div>
+              </div>
+            </article>
+            <article class="card dl1" data-reveal="up">
+              <button class="card-add" type="button" data-add aria-label="Agregar BBQ ranch al carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <div class="card-art">
+                <span class="checker"></span>
+                <div class="cb cb--md v-bbq"><i class="bt"></i><i class="jp"></i><i class="lt"></i><i class="tm"></i><i class="on"></i><i class="bc"></i><i class="ch"></i><i class="pt"></i><i class="ch ch2"></i><i class="pt pt2"></i><i class="bb"></i></div>
+              </div>
+              <div class="card-foot"><h3 class="card-name">BBQ ranch</h3><span class="card-price">[$0.00]</span></div>
+              <div class="qd">
+                <div class="qd-top"><span>Detalles</span><span>[12–14] min</span></div>
+                <div class="qd-grid">
+                  <div><span class="qd-k">Pan</span><span class="qd-v">Integral</span></div>
+                  <div><span class="qd-k">Carne</span><span class="qd-v">Res</span></div>
+                  <div><span class="qd-k">Picante</span><span class="qd-v">Medio</span></div>
+                </div>
+                <div class="chips"><span class="chip">[000] kcal</span><span class="chip">Proteína [00] g</span></div>
+              </div>
+            </article>
+            <article class="card dl2" data-reveal="up">
+              <button class="card-add" type="button" data-add aria-label="Agregar Vegetariana al carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <div class="card-art">
+                <span class="checker"></span>
+                <div class="cb cb--md v-veg"><i class="bt"></i><i class="jp"></i><i class="lt"></i><i class="tm"></i><i class="on"></i><i class="bc"></i><i class="ch"></i><i class="pt"></i><i class="ch ch2"></i><i class="pt pt2"></i><i class="bb"></i></div>
+              </div>
+              <div class="card-foot"><h3 class="card-name">Vegetariana</h3><span class="card-price">[$0.00]</span></div>
+              <div class="qd">
+                <div class="qd-top"><span>Detalles</span><span>[10–12] min</span></div>
+                <div class="qd-grid">
+                  <div><span class="qd-k">Pan</span><span class="qd-v">Integral</span></div>
+                  <div><span class="qd-k">Carne</span><span class="qd-v">Vegetal</span></div>
+                  <div><span class="qd-k">Picante</span><span class="qd-v">Suave</span></div>
+                </div>
+                <div class="chips"><span class="chip">[000] kcal</span><span class="chip">Proteína [00] g</span></div>
+              </div>
+            </article>
+            <article class="card dl3" data-reveal="up">
+              <button class="card-add" type="button" data-add aria-label="Agregar Bacon lover al carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <div class="card-art">
+                <span class="checker"></span>
+                <div class="cb cb--md v-bacon v-double"><i class="bt"></i><i class="jp"></i><i class="lt"></i><i class="tm"></i><i class="on"></i><i class="bc"></i><i class="ch"></i><i class="pt"></i><i class="ch ch2"></i><i class="pt pt2"></i><i class="bb"></i></div>
+              </div>
+              <div class="card-foot"><h3 class="card-name">Bacon lover</h3><span class="card-price">[$0.00]</span></div>
+              <div class="qd">
+                <div class="qd-top"><span>Detalles</span><span>[12–14] min</span></div>
+                <div class="qd-grid">
+                  <div><span class="qd-k">Pan</span><span class="qd-v">Brioche</span></div>
+                  <div><span class="qd-k">Carne</span><span class="qd-v">Res x2</span></div>
+                  <div><span class="qd-k">Picante</span><span class="qd-v">Medio</span></div>
+                </div>
+                <div class="chips"><span class="chip">[000] kcal</span><span class="chip">Proteína [00] g</span></div>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIENTE EL CAMBIO ============ -->
+    <section class="sec feel" data-scene="1">
+      <div class="wrap feel-grid">
+        <div>
+          <div data-reveal="pop"><span class="stk stk--red" style="rotate: -6deg">Siéntelo</span></div>
+          <h2 class="disp out red h-l" data-reveal="words"><span class="wd">Siente</span><br><span class="wd">el</span> <span class="wd">cambio</span></h2>
+          <p class="body dl2" data-reveal="up">Hecha para los que tienen hambre de verdad. Bordes crujientes, centro jugoso y una receta que es solo tuya.</p>
+          <a class="btn btn--red dl3" href="index.html" data-reveal="pop">Hacer un pedido</a>
+        </div>
+        <div class="feel-media">
+          <div class="ph dl1" data-reveal="tilt" style="rotate: 2deg"><span class="ph-l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Foto · cliente comiendo</span></div>
+          <div class="feel-chr" data-py="-70">
+            <div class="badge bob" style="width: clamp(170px, 17vw, 240px)">
+              <div class="cb cb--sm"><i class="bt"><span class="face"><span class="eye"><i class="pupil" data-pupil="4"></i></span><span class="eye"><i class="pupil" data-pupil="4"></i></span></span></i><i class="lt"></i><i class="tm"></i><i class="ch"></i><i class="pt"></i><i class="bb"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot" data-scene="1" style="padding-top: 40px">
+    <div class="foot-row">
+      <nav class="foot-nav" aria-label="Pie de página">
+        <a href="index.html">Inicio</a><a href="#hamburguesas">Hamburguesas</a><a href="ingredientes.html">Ingredientes</a><a href="index.html">Contacto</a>
+      </nav>
+      <span class="foot-copy">© 2026 [Marca] — Todos los derechos reservados</span>
+    </div>
+    <p class="foot-tag">Carne smash · Pan tostado · Desde [año]</p>
+    <div class="mark-wrap">
+      <i class="fall fa1 ing ing--lettuce z-s"></i>
+      <i class="fall fa2 ing ing--tomato z-s"></i>
+      <i class="fall fa3 ing ing--cheese z-s"></i>
+      <i class="fall fa4 ing ing--patty z-s"></i>
+      <div class="foot-mark bub" data-reveal="up">Marca</div>
+    </div>
+  </footer>
+
+  <button class="cart" type="button" aria-label="Carrito: 0 productos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.4"></circle><circle cx="17" cy="19.5" r="1.4"></circle></svg><span class="cart-n" data-cart-count>0</span></button>
+</div>
+</body>
+</html>
