@@ -35,8 +35,10 @@ function Nav() {
   const { cart } = useCart(), [on, setOn] = useState(''), [snd, setSnd] = useState(false), bar = useRef<HTMLElement>(null)
   const g = Object.entries(cart).reduce((a, [i, n]) => a + item(i).g * n, 0)
   useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setOn(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
-    document.querySelectorAll('section[id]').forEach(s => io.observe(s)); return () => io.disconnect()
+    const all = [...document.querySelectorAll<HTMLElement>('section[id]')]; let raf = 0
+    const see = () => { raf = 0; const y = innerHeight * 0.45; setOn(all.find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y })?.id ?? '') }
+    const f = () => { raf ||= requestAnimationFrame(see) }
+    f(); addEventListener('scroll', f, { passive: true }); return () => { removeEventListener('scroll', f); cancelAnimationFrame(raf) }
   }, [])
   useEffect(() => { const b = bar.current, a = b?.querySelector<HTMLElement>('.on'); if (b && a) b.scrollTo({ left: a.offsetLeft - b.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' }) }, [on])
   return <header className="nav">
@@ -51,7 +53,7 @@ function Nav() {
 /* ---------- 1 ---------- */
 function Hero({ onReady }: { onReady(): void }) {
   const ref = useRef<HTMLDivElement>(null), [i, set] = useState(0)
-  const to = (k: number) => ref.current?.children[(k + HERO.length) % HERO.length]?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', inline: 'start', block: 'nearest' })
+  const to = (k: number) => ref.current?.scrollTo({ left: ((k + HERO.length) % HERO.length) * ref.current.clientWidth, behavior: calm ? 'auto' : 'smooth' })
   return <section id="inicio" className="hero" onKeyDown={e => { if (e.key === 'ArrowRight') to(i + 1); if (e.key === 'ArrowLeft') to(i - 1) }}>
     <h1 className="sr">{BRAND.name}: {BRAND.about}</h1>
     <div className="track" ref={ref} tabIndex={0} aria-label="Combos" onScroll={e => set(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
@@ -68,12 +70,13 @@ function Hero({ onReady }: { onReady(): void }) {
 /* ---------- 2 ---------- */
 function Layers() {
   const box = useRef<HTMLElement>(null), view = useRef<LayersView>(null), [i, set] = useState(0), last = useRef(0)
+  const pinH = () => (box.current!.firstElementChild as HTMLElement).offsetHeight
   const left = useMemo(() => LAYERS.map((_, k) => LAYERS.slice(k).reduce((a, l) => a + l[1], 0)), [])
   useEffect(() => {
-    const f = () => { const b = box.current!; const r = b.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))) * (LAYERS.length - 1), k = Math.round(p); view.current?.progress(p); if (k !== last.current) { last.current = k; set(k); pop(200 + k * 24, 0.08) } }
+    const f = () => { const b = box.current!; const r = b.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - pinH()))) * (LAYERS.length - 1), k = Math.round(p); view.current?.progress(p); if (k !== last.current) { last.current = k; set(k); pop(200 + k * 24, 0.08) } }
     f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f)
   }, [])
-  const jump = (k: number) => { const b = box.current!; scrollTo({ top: b.offsetTop + (k / (LAYERS.length - 1)) * (b.offsetHeight - innerHeight), behavior: calm ? 'auto' : 'smooth' }) }
+  const jump = (k: number) => { const b = box.current!; scrollTo({ top: b.offsetTop + (k / (LAYERS.length - 1)) * (b.offsetHeight - pinH()), behavior: calm ? 'auto' : 'smooth' }) }
   return <section id="capas" className="layers" ref={box}><div className="pin sun" style={css({ '--bg': '#ee9a86' })}>
     <div className="weight" aria-hidden="true"><Roll n={left[i]} f={n => Math.round(n) + ' g'} /></div>
     <Stage make={layersScene} view={view} label="Hamburguesa doble que se desarma capa por capa" fallback={img('doble')} />
@@ -89,15 +92,16 @@ function Dishes({ i }: { i: number }) {
   return <div className="page list"><p className="hint"><span>Toca un plato para agregarlo</span><b>{i + 1}</b></p><ul>{BOOK[i].ids.map(id => { const d = item(id); return <li key={id}><button onClick={() => add(id)}><span className="th"><img src={img(d.model)} alt="" loading="lazy" />{cart[id] ? <em>{cart[id]}</em> : null}</span><span className="tx"><b>{d.name}{d.veg && <abbr title="Vegetariano">V</abbr>}</b><small>{d.desc.replace(' Agárrala y gírala.', '')}</small></span><span className="pr"><b>{money(d.price)}</b><small>{grams(d.g)}</small></span></button></li> })}</ul></div>
 }
 function Book() {
-  const [i, set] = useState(0), [flip, setFlip] = useState<{ to: number; dir: 1 | -1 } | null>(null)
+  const tabs = useRef<HTMLDivElement>(null), [i, set] = useState(0), [flip, setFlip] = useState<{ to: number; dir: 1 | -1 } | null>(null)
   const to = (k: number) => { k = (k + BOOK.length) % BOOK.length; if (k === i || flip) return; pop(180, 0.16, 'triangle'); if (calm || innerWidth < 800) return set(k); setFlip({ to: k, dir: k > i ? 1 : -1 }) }
+  useEffect(() => { const b = tabs.current, a = b?.querySelector<HTMLElement>('.on'); if (b && a) b.scrollTo({ left: a.offsetLeft - b.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' }) }, [i, flip])
   const L = flip ? (flip.dir > 0 ? i : flip.to) : i, R = flip ? (flip.dir > 0 ? flip.to : i) : i
   return <section id="carta" className="menu"><h2 className="sr">Carta</h2>
     <img className="prop a" src={img('papas')} alt="" loading="lazy" /><img className="prop b" src={img('pzFilo')} alt="" loading="lazy" /><img className="prop c" src={img('cola')} alt="" loading="lazy" /><img className="prop d" src={img('nugget1')} alt="" loading="lazy" />
     <div className="book"><Cover i={L} /><Dishes i={R} />
       {flip && <div className={'leaf ' + (flip.dir > 0 ? 'fwd' : 'back')} onAnimationEnd={e => { if (e.target === e.currentTarget) { set(flip.to); setFlip(null) } }} aria-hidden="true"><div className="face"><Dishes i={flip.dir > 0 ? i : flip.to} /></div><div className="face rear"><Cover i={flip.dir > 0 ? flip.to : i} /></div></div>}
     </div>
-    <div className="dots"><button aria-label="Página anterior" onClick={() => to(i - 1)}>←</button>{BOOK.map((b, k) => <button key={b.t} className={k === (flip?.to ?? i) ? 'on' : ''} aria-current={k === i} onClick={() => to(k)}>{b.t.replace('-', '')}</button>)}<button aria-label="Página siguiente" onClick={() => to(i + 1)}>→</button></div>
+    <div className="dots" ref={tabs}><button aria-label="Página anterior" onClick={() => to(i - 1)}>←</button>{BOOK.map((b, k) => <button key={b.t} className={k === (flip?.to ?? i) ? 'on' : ''} aria-current={k === i} onClick={() => to(k)}>{b.t.replace('-', '')}</button>)}<button aria-label="Página siguiente" onClick={() => to(i + 1)}>→</button></div>
   </section>
 }
 
@@ -133,10 +137,10 @@ function Tray() {
 function Pizza() {
   const [id, set] = useState('pzRueda'), view = useRef<PizzaView>(null), cm = useRef<HTMLElement>(null), fill = useRef<HTMLElement>(null), { add } = useCart(), d = item(id)
   return <section id="pizza" className="pizza" style={css({ '--bg': '#0c8049' })}>
-    <Stage key={id} make={() => pizzaScene(id.slice(2).toLowerCase() as PizzaKind, n => { if (cm.current) cm.current.textContent = String(n); if (fill.current) fill.current.style.transform = `scaleY(${n / 42})` })} view={view} label={`${d.name}: arrastra para girarla o jala la porción de abajo`} fallback={img(d.model)} style={{ cursor: 'grab' }}
-      hooks={{ down: (v, x, y) => !!v.down(x, y), move: (v, x, y) => v.move(x, y), up: v => { v.up(); pop(240, 0.18) } }} />
+    <Stage key={id} make={() => pizzaScene(id.slice(2).toLowerCase() as PizzaKind, n => { if (cm.current) cm.current.textContent = String(n); if (fill.current) fill.current.style.transform = `scaleY(${n / 42})` })} view={view} label={`${d.name}: arrastra para girarla o tócala para jalar una porción`} fallback={img(d.model)} style={{ cursor: 'grab' }}
+      hooks={{ down: (v, x, y) => !!v.down(x, y), move: (v, x, y) => v.move(x, y), tap: v => v.pull(), up: v => { v.up(); pop(240, 0.18) } }} />
     <div className="left"><h2>{d.name}</h2><p>{d.desc}</p></div>
-    <div className="ruler"><div><strong className="big"><b ref={cm}>0</b><small>cm</small></strong><span>de queso, y contando</span><button className="link" onClick={() => view.current?.pull()}>Jalar una porción</button></div><i aria-hidden="true"><em ref={fill} /></i></div>
+    <div className="ruler"><div><strong className="big"><b ref={cm}>0</b><small>cm</small></strong><span>de queso<span className="more">, y contando</span></span><button className="link" onClick={() => view.current?.pull()}>Jalar una porción</button></div><i aria-hidden="true"><em ref={fill} /></i></div>
     <div className="pick">{PIZZAS.map(p => <button key={p} aria-pressed={p === id} onClick={() => set(p)}><img src={img(p)} alt="" /><span>{item(p).name}</span></button>)}</div>
     <div className="buy"><strong className="big">{money(d.price)}</strong><button className="btn" onClick={() => { view.current?.pull(); add(id) }}>Agregar esta pizza</button></div>
   </section>
@@ -220,9 +224,13 @@ function Foot() {
   </footer>
 }
 
+// El pedido sobrevive a una recarga accidental (en el celular es fácil jalar la página hacia abajo)
+const saved = (): Cart => { try { const c = JSON.parse(sessionStorage.getItem('pedido') ?? '{}') as Cart; return Object.fromEntries(Object.entries(c).filter(([i, n]) => item(i) && n > 0)) } catch { return {} } }
+
 export function App() {
-  const [cart, set] = useState<Cart>({}), [ready, setReady] = useState(false), [fonts, setFonts] = useState(false)
+  const [cart, set] = useState<Cart>(saved), [ready, setReady] = useState(false), [fonts, setFonts] = useState(false)
   const add = useCallback((id: string, n = 1) => { pop(n > 0 ? 520 : 260); set(c => { const q = (c[id] ?? 0) + n, { [id]: _, ...r } = c; return q > 0 ? { ...c, [id]: q } : r }) }, [])
+  useEffect(() => { try { sessionStorage.setItem('pedido', JSON.stringify(cart)) } catch { /* modo privado */ } }, [cart])
   const ctx = useMemo(() => ({ cart, add, clear: () => set({}) }), [cart, add])
   useEffect(() => {
     // Las etiquetas de latas, funda y balde se pintan con la fuente: hay que tenerla antes de crear texturas

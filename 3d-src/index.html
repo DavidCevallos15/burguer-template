@@ -1,4 +1,13 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Template burger 3D</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+/* Chrome y Safari de iPhone cambian el alto de la pantalla al esconder su barra. Si las secciones miden 100vh,
+   la página entera se reacomoda en pleno scroll. Aquí el alto se fija al cargar y solo cambia si cambia el ancho (girar el teléfono). */
+(function () {
+  if (!matchMedia('(pointer: coarse)').matches) return
+  var w = 0, set = function () { if (innerWidth === w) return; w = innerWidth; document.documentElement.style.setProperty('--vh', innerHeight / 100 + 'px') }
+  set(); addEventListener('resize', set)
+})()
+</script>
+<title>Template burger 3D</title>
 <meta name="description" content="Plantilla 3D interactiva para hamburgueserías: carta, balanza, pizza, ofertas y pedido.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_EC">

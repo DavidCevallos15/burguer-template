@@ -18,7 +18,7 @@ function loop(now: number) {
 }
 const start = (l: Live) => { live.add(l); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop) } }
 
-export interface StageHooks<T extends View> { down?(v: T, x: number, y: number): boolean | void; move?(v: T, x: number, y: number): void; up?(v: T): void }
+export interface StageHooks<T extends View> { down?(v: T, x: number, y: number): boolean | void; move?(v: T, x: number, y: number): void; up?(v: T): void; tap?(v: T): void }
 /** Lienzo de una escena 3D: se crea al acercarse, solo se dibuja mientras se ve y cae a una imagen si no hay WebGL. */
 export function Stage<T extends View>({ make, view, hooks, label, fallback, style, onReady }: { make: () => T; view?: RefObject<T | null>; hooks?: StageHooks<T>; label: string; fallback: string; style?: CSSProperties; onReady?: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null), hk = useRef(hooks); hk.current = hooks
@@ -36,11 +36,26 @@ export function Stage<T extends View>({ make, view, hooks, label, fallback, styl
     }, { rootMargin: '15% 0px' })
     io.observe(cv); const ro = new ResizeObserver(size); ro.observe(cv); watchers.add(size)
     const xy = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1] as const }
-    const zone = cv.parentElement!; let grab = false
-    const mv = (e: PointerEvent) => { if (!l) return; const [x, y] = xy(e); l.p.x = x; l.p.y = y; l.p.over = Math.abs(x) <= 1 && Math.abs(y) <= 1; if (grab) hk.current?.move?.(l.view as T, x, y) }
+    const zone = cv.parentElement!; let grab = false, from: [number, number] | null = null, off = 0
+    const see = (e: PointerEvent) => { if (!l) return; const [x, y] = xy(e); l.p.x = x; l.p.y = y; l.p.over = Math.abs(x) <= 1 && Math.abs(y) <= 1; if (grab) hk.current?.move?.(l.view as T, x, y) }
+    const hold = (e: PointerEvent) => { if (!l || !hk.current?.down) return; const [x, y] = xy(e); if (hk.current.down(l.view as T, x, y)) { grab = true; try { zone.setPointerCapture(e.pointerId) } catch { /* el gesto ya terminó */ } } }
+    const mv = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' || grab) return see(e)
+      // Con el dedo manda el scroll: la escena solo reacciona a un arrastre claramente horizontal
+      if (!from) return
+      const dx = Math.abs(e.clientX - from[0]), dy = Math.abs(e.clientY - from[1])
+      if (dy > 8 && dy > dx) from = null; else if (dx > 10) { if (!l?.p.over) hold(e); see(e) }
+    }
     const out = () => { if (l && !grab) l.p.over = false }
-    const dn = (e: PointerEvent) => { mv(e); if (l && hk.current?.down && !(e.target as Element).closest('button,a,input')) { const [x, y] = xy(e); if (hk.current.down(l.view as T, x, y)) { grab = true; zone.setPointerCapture(e.pointerId) } } }
-    const up = (e: PointerEvent) => { if (l && grab) hk.current?.up?.(l.view as T); grab = false; if (l && e.pointerType !== 'mouse') l.p.over = false }
+    const dn = (e: PointerEvent) => { if ((e.target as Element).closest('button,a,input')) return; if (e.pointerType === 'mouse') { see(e); hold(e) } else from = [e.clientX, e.clientY] }
+    const up = (e: PointerEvent) => {
+      const v = l
+      if (v && grab) hk.current?.up?.(v.view as T)
+      else if (v && from && e.type === 'pointerup' && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 10) {
+        hk.current?.tap?.(v.view as T); see(e); from = null; clearTimeout(off); off = window.setTimeout(() => { v.p.over = false }, 260); return
+      }
+      grab = false; from = null; if (v && e.pointerType !== 'mouse') v.p.over = false
+    }
     zone.addEventListener('pointermove', mv); zone.addEventListener('pointerleave', out); zone.addEventListener('pointerdown', dn); zone.addEventListener('pointerup', up); zone.addEventListener('pointercancel', up)
     return () => { gone = true; io.disconnect(); ro.disconnect(); watchers.delete(size); if (l) live.delete(l); zone.removeEventListener('pointermove', mv); zone.removeEventListener('pointerleave', out); zone.removeEventListener('pointerdown', dn); zone.removeEventListener('pointerup', up); zone.removeEventListener('pointercancel', up) }
   }, [])

@@ -4,7 +4,7 @@ export const img = (id: string) => urls[`./sprites/${id}.webp`]
 export interface Item { id: string; name: string; desc: string; g: number; price: number; model: string; veg?: boolean; parts?: [string, number][] }
 const I = (id: string, name: string, desc: string, g: number, price: number, model = id, veg = false): Item => ({ id, name, desc, g, price, model, veg })
 export const LAYERS: [name: string, g: number, note: string][] = [
-  ['Corona con ajonjolí', 54, 'Horneada cada mañana, brillada con mantequilla.'], ['Lechuga', 14, 'Entra fría. Por eso suena.'], ['Kétchup de la casa', 14, 'Tomate, panela y un golpe de ají.'], ['Tomate', 46, 'Corte grueso. Nada de rodajas transparentes.'],
+  ['Corona', 54, 'Con ajonjolí. Horneada cada mañana, brillada con mantequilla.'], ['Lechuga', 14, 'Entra fría. Por eso suena.'], ['Kétchup', 14, 'De la casa: tomate, panela y un golpe de ají.'], ['Tomate', 46, 'Corte grueso. Nada de rodajas transparentes.'],
   ['Cebolla blanca', 18, 'Cruda y en aros, para que muerda de vuelta.'], ['Pepinillos', 14, 'Siete, contados.'], ['Más cheddar', 20, 'Porque una lámina se quedó sola.'], ['Más carne', 112, 'La segunda. Igual de seria que la primera.'],
   ['Cheddar fundido', 20, 'Se rinde sobre la parrilla, no en el plato.'], ['Carne a la brasa', 112, 'Molida gruesa, sellada a fuego vivo.'], ['Base tostada', 52, 'Tostada en mantequilla: aguanta hasta el final.'],
 ]

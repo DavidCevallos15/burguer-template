@@ -29,18 +29,18 @@ export function heroScene(id: string): View {
   return {
     ...s,
     resize(aspect) {
-      a = aspect; const tall = aspect < 1.1
+      a = aspect; const tall = aspect < 1.35
       // En vertical el plato fuerte va al centro y lo demás forma una fila adelante
       items.forEach((i, k) => {
         const [, x, z, q = 1] = TABLE[id][k], n = items.length - 1
         if (tall) { i.w.position.x = k ? (n > 1 ? -1.3 + (2.6 * (k - 1)) / (n - 1) : 0) : 0; i.w.position.z = k ? 1.75 : -0.35; i.w.scale.setScalar(q * (k ? (n > 3 ? 0.62 : 0.78) : 1)) }
         else { i.w.position.x = x; i.w.position.z = z; i.w.scale.setScalar(q) }
       })
-      if (tall) frame(s.camera, aspect, 4.1, 4.3, V(0, 1.38, 0.4), 0.34); else frame(s.camera, aspect, 8.2, 4.75, V(0.3, 1.42, 0), 0.17)
+      if (tall) frame(s.camera, aspect, 4.1, 4.3, V(0, 1.22, 0.4), 0.34); else frame(s.camera, aspect, 8.2, 4.75, V(0.3, 1.42, 0), 0.17)
     },
     update(dt, t, p) {
       px = damp(px, p.over ? p.x : 0, 4, dt); py = damp(py, p.over ? p.y : 0, 4, dt)
-      root.rotation.y = px * (a < 1.1 ? 0.1 : 0.2); root.rotation.x = py * 0.04
+      root.rotation.y = px * (a < 1.35 ? 0.1 : 0.2); root.rotation.x = py * 0.04
       for (const i of items) {
         i.v -= 26 * dt; i.y += i.v * dt
         if (i.y < 0) { i.y = 0; i.v = i.v < -2 ? -i.v * 0.28 : 0 }
@@ -57,17 +57,17 @@ export function heroScene(id: string): View {
 export interface LayersView extends View { progress(p: number): void }
 export function layersScene(): LayersView {
   const s = makeScene(24, 0.36, 4), b = burger(DOBLE); s.scene.add(b)
-  let goal = 0, cur = 0
+  let goal = 0, cur = 0, tall = false
   return {
     ...s, progress(p) { goal = p },
-    resize(a) { const tall = a < 1; frame(s.camera, a, tall ? 3.3 : 5.6, 3.5, V(tall ? 0 : 0.05, tall ? 1.0 : 1.12, 0), 0.13) },
+    resize(a) { tall = a < 1.35; frame(s.camera, a, tall ? 3.0 : 5.6, tall ? 2.95 : 3.5, V(tall ? 0 : 0.05, tall ? 1.05 : 1.12, 0), 0.13) },
     update(dt, t, p) {
       cur = calm ? goal : damp(cur, goal, 9, dt)
       b.rotation.y = cur * 0.16 + (p.over ? p.x * 0.3 : 0)
       b.children.forEach((l, i) => {
         const k = THREE.MathUtils.clamp(cur - i, 0, 1), near = THREE.MathUtils.clamp(1 - Math.abs(cur - i), 0, 1)
-        l.position.y = l.userData.y + k * k * 4.6 + near * (1 - k) * 0.05
-        l.position.x = k * k * (i % 2 ? 0.9 : -0.9); l.rotation.z = k * (i % 2 ? -0.5 : 0.5)
+        l.position.y = l.userData.y + k * k * (tall ? 1.5 : 4.6) + near * (1 - k) * 0.05
+        l.position.x = k * k * (tall ? 2.6 : 0.9) * (i % 2 ? 1 : -1); l.scale.setScalar(tall ? Math.max(0.01, 1 - k * k) : 1); l.rotation.z = k * (i % 2 ? -0.5 : 0.5)
         l.visible = k < 0.98
       })
     },
