@@ -8,6 +8,10 @@ Template de landing **animada** para hamburgueserías / fast food. Sin marca: se
 | Menú | `menu.html` | Hero oscuro, carta con 6 cards (quick details + carrito), CTA, footer |
 | Ingredientes | `ingredientes.html` | Hero foto, de la granja al mordisco (burger que se arma con scroll), ingredientes sobre ruta, footer |
 
+## Versión 3D
+
+Hay una segunda plantilla, en 3D e interactiva, servida en `/3d/`. El build está en `3d/` y el código en [`3d-src/`](3d-src/README.md) (React, TypeScript, Vite, three.js). No comparte archivos con la versión HTML.
+
 ## Correr en local
 
 ```bash
